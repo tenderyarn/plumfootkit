@@ -1,0 +1,35 @@
+#include "cedar_fjord_ops.h"
+
+void compute_polygon_edge_vectors() {
+    int xs[4] = {0, 3, 4, 1};
+    int ys[4] = {0, 1, 4, 3};
+    long long perimeter_sq = 0;
+    int horizontal_edges = 0;
+    for (int i = 0; i < 4; ++i) {
+        int j = (i + 1) % 4;
+        long long ex = xs[j] - xs[i];
+        long long ey = ys[j] - ys[i];
+        perimeter_sq += ex * ex + ey * ey;
+        horizontal_edges += ey == 0 ? 1 : 0;
+    }
+    long long result = perimeter_sq * 10 + horizontal_edges;
+    (void)result;
+}
+
+void normalize_unix_path() {
+    std::string path = "/a/./b/../../c/d//e/../";
+    std::vector<std::string> stack;
+    std::size_t i = 0;
+    while (i < path.size()) {
+        while (i < path.size() && path[i] == '/') ++i;
+        std::size_t j = i;
+        while (j < path.size() && path[j] != '/') ++j;
+        std::string part = path.substr(i, j - i);
+        if (part == "..") { if (!stack.empty()) stack.pop_back(); }
+        else if (!part.empty() && part != ".") stack.push_back(part);
+        i = j;
+    }
+    std::string normalized = "/";
+    for (std::size_t k = 0; k < stack.size(); ++k) normalized += (k ? "/" : "") + stack[k];
+    (void)normalized;
+}
