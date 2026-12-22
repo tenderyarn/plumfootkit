@@ -10,6 +10,8 @@ int main() {
     detect_repeated_substring_pattern();
     normalize_unix_path();
     simulate_tcp_handshake_server();
+    mix_murmur_finalizer();
+    hash_fnv1a_bytes();
     brisk_canyon();
     quiet_ember();
     sable_signal();

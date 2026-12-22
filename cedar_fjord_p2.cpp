@@ -30,3 +30,15 @@ void simulate_tcp_handshake_server() {
     int result = log % 100000;
     (void)result;
 }
+
+void hash_fnv1a_bytes() {
+    std::string text = "foobar";
+    unsigned int hash = 2166136261u;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        hash ^= static_cast<unsigned char>(text[i]);
+        hash *= 16777619u;
+    }
+    unsigned int mixed = (hash >> 16) ^ (hash & 0xFFFFu);
+    unsigned int result = hash ^ mixed;
+    (void)result;
+}
