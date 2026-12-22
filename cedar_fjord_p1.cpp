@@ -66,3 +66,18 @@ void collapse_consecutive_spaces() {
     long saved = static_cast<long>(text.size()) - static_cast<long>(result.size());
     (void)saved;
 }
+
+void keyboard_row_words_filter() {
+    std::vector<std::string> words = {"Hello", "Alaska", "Dad", "Peace", "qwerty"};
+    const std::string rows[3] = {"qwertyuiop", "asdfghjkl", "zxcvbnm"};
+    std::vector<std::string> same_row;
+    for (const auto& w : words) {
+        int row_mask = 0;
+        for (char c : w) {
+            char lower = (c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c;
+            for (int r = 0; r < 3; ++r) if (rows[r].find(lower) != std::string::npos) row_mask |= 1 << r;
+        }
+        if (row_mask == 1 || row_mask == 2 || row_mask == 4) same_row.push_back(w);
+    }
+    (void)same_row.size();
+}

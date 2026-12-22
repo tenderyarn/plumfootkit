@@ -14,6 +14,8 @@ int main() {
     hash_fnv1a_bytes();
     collapse_consecutive_spaces();
     count_sorted_runs();
+    keyboard_row_words_filter();
+    clip_point_into_rectangle();
     brisk_canyon();
     quiet_ember();
     sable_signal();

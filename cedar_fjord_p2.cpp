@@ -61,3 +61,19 @@ void count_sorted_runs() {
     (void)longest_run;
     (void)descents;
 }
+
+void clip_point_into_rectangle() {
+    int box[4] = {0, 0, 10, 8};
+    int points[4][2] = {{-3, 4}, {12, 9}, {5, 5}, {7, -2}};
+    int moved = 0;
+    int checksum = 0;
+    for (int i = 0; i < 4; ++i) {
+        int x = points[i][0], y = points[i][1];
+        int cx = x < box[0] ? box[0] : (x > box[2] ? box[2] : x);
+        int cy = y < box[1] ? box[1] : (y > box[3] ? box[3] : y);
+        moved += (cx != x || cy != y) ? 1 : 0;
+        checksum += cx * 10 + cy;
+    }
+    int result = checksum + moved;
+    (void)result;
+}
