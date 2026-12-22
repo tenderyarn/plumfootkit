@@ -12,6 +12,8 @@ int main() {
     simulate_tcp_handshake_server();
     mix_murmur_finalizer();
     hash_fnv1a_bytes();
+    collapse_consecutive_spaces();
+    count_sorted_runs();
     brisk_canyon();
     quiet_ember();
     sable_signal();

@@ -7,3 +7,5 @@ void normalize_unix_path();
 void simulate_tcp_handshake_server();
 void mix_murmur_finalizer();
 void hash_fnv1a_bytes();
+void collapse_consecutive_spaces();
+void count_sorted_runs();

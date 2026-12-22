@@ -49,3 +49,20 @@ void mix_murmur_finalizer() {
     (void)set_bits;
     (void)result;
 }
+
+void collapse_consecutive_spaces() {
+    std::string text = "too    many     spaces  here";
+    std::string result;
+    bool in_space = false;
+    for (char c : text) {
+        if (c == ' ') {
+            if (!in_space) result.push_back(' ');
+            in_space = true;
+        } else {
+            result.push_back(c);
+            in_space = false;
+        }
+    }
+    long saved = static_cast<long>(text.size()) - static_cast<long>(result.size());
+    (void)saved;
+}

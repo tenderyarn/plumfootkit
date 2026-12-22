@@ -42,3 +42,22 @@ void hash_fnv1a_bytes() {
     unsigned int result = hash ^ mixed;
     (void)result;
 }
+
+void count_sorted_runs() {
+    int seq[14] = {1, 3, 5, 4, 6, 8, 7, 2, 9, 10, 11, 3, 4, 4};
+    int runs = 1, longest_run = 1, current = 1;
+    int descents = 0;
+    for (int i = 1; i < 14; ++i) {
+        if (seq[i] >= seq[i - 1]) {
+            ++current;
+        } else {
+            ++runs;
+            ++descents;
+            current = 1;
+        }
+        if (current > longest_run) longest_run = current;
+    }
+    (void)runs;
+    (void)longest_run;
+    (void)descents;
+}
