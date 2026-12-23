@@ -18,6 +18,8 @@ int main() {
     clip_point_into_rectangle();
     clamp_value_branchless();
     gnome_sort_walk();
+    lower_bound_position();
+    closest_element_binary_search();
     brisk_canyon();
     quiet_ember();
     sable_signal();

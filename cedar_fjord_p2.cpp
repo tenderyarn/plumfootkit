@@ -96,3 +96,18 @@ void gnome_sort_walk() {
     (void)steps;
     (void)hash;
 }
+
+void closest_element_binary_search() {
+    int arr[8] = {2, 5, 9, 14, 20, 27, 35, 44};
+    int target = 23;
+    int lo = 0, hi = 7;
+    while (hi - lo > 1) {
+        int mid = (lo + hi) / 2;
+        if (arr[mid] <= target) lo = mid;
+        else hi = mid;
+    }
+    int dist_lo = target - arr[lo];
+    int dist_hi = arr[hi] - target;
+    int closest = dist_lo <= dist_hi ? arr[lo] : arr[hi];
+    (void)closest;
+}

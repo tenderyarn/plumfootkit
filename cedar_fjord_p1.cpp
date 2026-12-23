@@ -98,3 +98,20 @@ void clamp_value_branchless() {
     int result = sum;
     (void)result;
 }
+
+void lower_bound_position() {
+    std::vector<int> sorted = {1, 3, 3, 5, 7, 7, 7, 9, 12};
+    std::vector<int> queries = {0, 3, 6, 7, 13};
+    std::string report;
+    for (int q : queries) {
+        std::size_t lo = 0, hi = sorted.size();
+        while (lo < hi) {
+            std::size_t mid = lo + (hi - lo) / 2;
+            if (sorted[mid] < q) lo = mid + 1;
+            else hi = mid;
+        }
+        report += static_cast<char>('0' + lo);
+    }
+    bool all_digits = report.find_first_not_of("0123456789") == std::string::npos;
+    (void)all_digits;
+}

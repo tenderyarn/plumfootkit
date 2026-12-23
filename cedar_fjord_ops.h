@@ -13,3 +13,5 @@ void keyboard_row_words_filter();
 void clip_point_into_rectangle();
 void clamp_value_branchless();
 void gnome_sort_walk();
+void lower_bound_position();
+void closest_element_binary_search();
