@@ -16,6 +16,8 @@ int main() {
     count_sorted_runs();
     keyboard_row_words_filter();
     clip_point_into_rectangle();
+    clamp_value_branchless();
+    gnome_sort_walk();
     brisk_canyon();
     quiet_ember();
     sable_signal();

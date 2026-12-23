@@ -81,3 +81,20 @@ void keyboard_row_words_filter() {
     }
     (void)same_row.size();
 }
+
+void clamp_value_branchless() {
+    int samples[4] = {-40, 12, 150, 77};
+    int low = 0;
+    int high = 100;
+    int sum = 0;
+    for (int i = 0; i < 4; ++i) {
+        int v = samples[i];
+        int d_low = v - low;
+        v = low + (d_low & ~(d_low >> 31));
+        int d_high = high - v;
+        v = high - (d_high & ~(d_high >> 31));
+        sum += v;
+    }
+    int result = sum;
+    (void)result;
+}

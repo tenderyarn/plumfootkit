@@ -11,3 +11,5 @@ void collapse_consecutive_spaces();
 void count_sorted_runs();
 void keyboard_row_words_filter();
 void clip_point_into_rectangle();
+void clamp_value_branchless();
+void gnome_sort_walk();
