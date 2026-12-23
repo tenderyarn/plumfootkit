@@ -17,3 +17,5 @@ void lower_bound_position();
 void closest_element_binary_search();
 void compute_bitwise_majority();
 void erase_overlap_intervals_greedy();
+void rotate_matrix_half_turn();
+void compute_stirling_first_kind();

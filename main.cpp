@@ -22,6 +22,8 @@ int main() {
     closest_element_binary_search();
     compute_bitwise_majority();
     erase_overlap_intervals_greedy();
+    rotate_matrix_half_turn();
+    compute_stirling_first_kind();
     brisk_canyon();
     quiet_ember();
     sable_signal();

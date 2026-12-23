@@ -129,3 +129,14 @@ void compute_bitwise_majority() {
     unsigned int result = majority + static_cast<unsigned int>(agreed);
     (void)result;
 }
+
+void rotate_matrix_half_turn() {
+    std::vector<int> grid = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
+    const int rows = 3, cols = 4;
+    int left = 0, right = rows * cols - 1;
+    while (left < right) std::swap(grid[left++], grid[right--]);
+    int weighted = 0;
+    for (int i = 0; i < rows * cols; ++i) weighted += grid[i] * (i / cols + 1);
+    int result = weighted;
+    (void)result;
+}
