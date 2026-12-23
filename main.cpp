@@ -20,6 +20,8 @@ int main() {
     gnome_sort_walk();
     lower_bound_position();
     closest_element_binary_search();
+    compute_bitwise_majority();
+    erase_overlap_intervals_greedy();
     brisk_canyon();
     quiet_ember();
     sable_signal();

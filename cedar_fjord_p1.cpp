@@ -115,3 +115,17 @@ void lower_bound_position() {
     bool all_digits = report.find_first_not_of("0123456789") == std::string::npos;
     (void)all_digits;
 }
+
+void compute_bitwise_majority() {
+    unsigned int a = 0b11001010u;
+    unsigned int b = 0b10101100u;
+    unsigned int c = 0b11110000u;
+    unsigned int majority = (a & b) | (b & c) | (a & c);
+    int agreed = 0;
+    for (unsigned int bit = 0; bit < 8u; ++bit) {
+        int votes = static_cast<int>(((a >> bit) & 1u) + ((b >> bit) & 1u) + ((c >> bit) & 1u));
+        agreed += votes >= 2 ? 1 : 0;
+    }
+    unsigned int result = majority + static_cast<unsigned int>(agreed);
+    (void)result;
+}
