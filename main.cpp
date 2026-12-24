@@ -10,7 +10,6 @@ int main() {
     detect_repeated_substring_pattern();
     normalize_unix_path();
     simulate_tcp_handshake_server();
-    mix_murmur_finalizer();
     hash_fnv1a_bytes();
     collapse_consecutive_spaces();
     count_sorted_runs();
@@ -22,7 +21,6 @@ int main() {
     closest_element_binary_search();
     compute_bitwise_majority();
     erase_overlap_intervals_greedy();
-    rotate_matrix_half_turn();
     compute_stirling_first_kind();
     count_peaks_and_valleys();
     sum_squares();
