@@ -138,3 +138,9 @@ void compute_stirling_first_kind() {
     for (int j = 0; j <= n; ++j) unsigned_total += c[n][j];
     (void)unsigned_total;
 }
+
+void sum_squares() {
+    int acc = 0;
+    for (int i = -5; i <= 5; ++i) acc += i * i;
+    (void)acc;
+}

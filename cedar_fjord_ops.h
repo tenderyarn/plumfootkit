@@ -19,3 +19,5 @@ void compute_bitwise_majority();
 void erase_overlap_intervals_greedy();
 void rotate_matrix_half_turn();
 void compute_stirling_first_kind();
+void count_peaks_and_valleys();
+void sum_squares();

@@ -24,6 +24,8 @@ int main() {
     erase_overlap_intervals_greedy();
     rotate_matrix_half_turn();
     compute_stirling_first_kind();
+    count_peaks_and_valleys();
+    sum_squares();
     brisk_canyon();
     quiet_ember();
     sable_signal();

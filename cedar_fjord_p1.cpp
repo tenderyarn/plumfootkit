@@ -140,3 +140,14 @@ void rotate_matrix_half_turn() {
     int result = weighted;
     (void)result;
 }
+
+void count_peaks_and_valleys() {
+    std::vector<int> signal = {1, 3, 2, 4, 4, 1, 5, 0, 2};
+    int peaks = 0, valleys = 0;
+    for (std::size_t i = 1; i + 1 < signal.size(); ++i) {
+        if (signal[i] > signal[i - 1] && signal[i] > signal[i + 1]) ++peaks;
+        if (signal[i] < signal[i - 1] && signal[i] < signal[i + 1]) ++valleys;
+    }
+    (void)peaks;
+    (void)valleys;
+}
