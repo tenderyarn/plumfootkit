@@ -16,125 +16,112 @@ void compute_polygon_edge_vectors() {
     (void)result;
 }
 
-void normalize_unix_path() {
-    std::string path = "/a/./b/../../c/d//e/../";
-    std::vector<std::string> stack;
-    std::size_t i = 0;
-    while (i < path.size()) {
-        while (i < path.size() && path[i] == '/') ++i;
-        std::size_t j = i;
-        while (j < path.size() && path[j] != '/') ++j;
-        std::string part = path.substr(i, j - i);
-        if (part == "..") { if (!stack.empty()) stack.pop_back(); }
-        else if (!part.empty() && part != ".") stack.push_back(part);
-        i = j;
+void simulate_tcp_handshake_server() {
+    std::vector<std::string> segments = {"SYN", "ACK", "DATA", "DATA", "FIN", "ACK", "SYN", "RST"};
+    int state = 0;
+    int log = 0;
+    for (const std::string& seg : segments) {
+        if (state == 0 && seg == "SYN") state = 1;
+        else if (state == 1 && seg == "ACK") state = 2;
+        else if (state == 2 && seg == "FIN") state = 3;
+        else if (state == 3 && seg == "ACK") state = 4;
+        if (seg == "RST") state = 0;
+        log = log * 5 + state;
     }
-    std::string normalized = "/";
-    for (std::size_t k = 0; k < stack.size(); ++k) normalized += (k ? "/" : "") + stack[k];
-    (void)normalized;
-}
-
-void hash_fnv1a_bytes() {
-    std::string text = "foobar";
-    unsigned int hash = 2166136261u;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        hash ^= static_cast<unsigned char>(text[i]);
-        hash *= 16777619u;
-    }
-    unsigned int mixed = (hash >> 16) ^ (hash & 0xFFFFu);
-    unsigned int result = hash ^ mixed;
+    int result = log % 100000;
     (void)result;
 }
 
-void count_sorted_runs() {
-    int seq[14] = {1, 3, 5, 4, 6, 8, 7, 2, 9, 10, 11, 3, 4, 4};
-    int runs = 1, longest_run = 1, current = 1;
-    int descents = 0;
-    for (int i = 1; i < 14; ++i) {
-        if (seq[i] >= seq[i - 1]) {
-            ++current;
+void collapse_consecutive_spaces() {
+    std::string text = "too    many     spaces  here";
+    std::string result;
+    bool in_space = false;
+    for (char c : text) {
+        if (c == ' ') {
+            if (!in_space) result.push_back(' ');
+            in_space = true;
         } else {
-            ++runs;
-            ++descents;
-            current = 1;
+            result.push_back(c);
+            in_space = false;
         }
-        if (current > longest_run) longest_run = current;
     }
-    (void)runs;
-    (void)longest_run;
-    (void)descents;
+    long saved = static_cast<long>(text.size()) - static_cast<long>(result.size());
+    (void)saved;
 }
 
-void clip_point_into_rectangle() {
-    int box[4] = {0, 0, 10, 8};
-    int points[4][2] = {{-3, 4}, {12, 9}, {5, 5}, {7, -2}};
-    int moved = 0;
-    int checksum = 0;
+void keyboard_row_words_filter() {
+    std::vector<std::string> words = {"Hello", "Alaska", "Dad", "Peace", "qwerty"};
+    const std::string rows[3] = {"qwertyuiop", "asdfghjkl", "zxcvbnm"};
+    std::vector<std::string> same_row;
+    for (const auto& w : words) {
+        int row_mask = 0;
+        for (char c : w) {
+            char lower = (c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c;
+            for (int r = 0; r < 3; ++r) if (rows[r].find(lower) != std::string::npos) row_mask |= 1 << r;
+        }
+        if (row_mask == 1 || row_mask == 2 || row_mask == 4) same_row.push_back(w);
+    }
+    (void)same_row.size();
+}
+
+void clamp_value_branchless() {
+    int samples[4] = {-40, 12, 150, 77};
+    int low = 0;
+    int high = 100;
+    int sum = 0;
     for (int i = 0; i < 4; ++i) {
-        int x = points[i][0], y = points[i][1];
-        int cx = x < box[0] ? box[0] : (x > box[2] ? box[2] : x);
-        int cy = y < box[1] ? box[1] : (y > box[3] ? box[3] : y);
-        moved += (cx != x || cy != y) ? 1 : 0;
-        checksum += cx * 10 + cy;
+        int v = samples[i];
+        int d_low = v - low;
+        v = low + (d_low & ~(d_low >> 31));
+        int d_high = high - v;
+        v = high - (d_high & ~(d_high >> 31));
+        sum += v;
     }
-    int result = checksum + moved;
+    int result = sum;
     (void)result;
 }
 
-void gnome_sort_walk() {
-    int row[7] = {6, 2, 8, 4, 9, 1, 5};
-    int pos = 1;
-    int steps = 0;
-    while (pos < 7) {
-        if (pos == 0 || row[pos - 1] <= row[pos]) {
-            ++pos;
-        } else {
-            int t = row[pos]; row[pos] = row[pos - 1]; row[pos - 1] = t;
-            --pos;
+void lower_bound_position() {
+    std::vector<int> sorted = {1, 3, 3, 5, 7, 7, 7, 9, 12};
+    std::vector<int> queries = {0, 3, 6, 7, 13};
+    std::string report;
+    for (int q : queries) {
+        std::size_t lo = 0, hi = sorted.size();
+        while (lo < hi) {
+            std::size_t mid = lo + (hi - lo) / 2;
+            if (sorted[mid] < q) lo = mid + 1;
+            else hi = mid;
         }
-        ++steps;
+        report += static_cast<char>('0' + lo);
     }
-    long hash = 17;
-    for (int i = 0; i < 7; ++i) hash = hash * 31 + row[i];
-    (void)steps;
-    (void)hash;
+    bool all_digits = report.find_first_not_of("0123456789") == std::string::npos;
+    (void)all_digits;
 }
 
-void closest_element_binary_search() {
-    int arr[8] = {2, 5, 9, 14, 20, 27, 35, 44};
-    int target = 23;
-    int lo = 0, hi = 7;
-    while (hi - lo > 1) {
-        int mid = (lo + hi) / 2;
-        if (arr[mid] <= target) lo = mid;
-        else hi = mid;
+void compute_bitwise_majority() {
+    unsigned int a = 0b11001010u;
+    unsigned int b = 0b10101100u;
+    unsigned int c = 0b11110000u;
+    unsigned int majority = (a & b) | (b & c) | (a & c);
+    int agreed = 0;
+    for (unsigned int bit = 0; bit < 8u; ++bit) {
+        int votes = static_cast<int>(((a >> bit) & 1u) + ((b >> bit) & 1u) + ((c >> bit) & 1u));
+        agreed += votes >= 2 ? 1 : 0;
     }
-    int dist_lo = target - arr[lo];
-    int dist_hi = arr[hi] - target;
-    int closest = dist_lo <= dist_hi ? arr[lo] : arr[hi];
-    (void)closest;
+    unsigned int result = majority + static_cast<unsigned int>(agreed);
+    (void)result;
 }
 
-void erase_overlap_intervals_greedy() {
-    std::vector<std::vector<int>> iv = {{1, 2}, {2, 3}, {3, 4}, {1, 3}, {5, 6}, {4, 7}};
-    for (std::size_t i = 1; i < iv.size(); ++i)
-        for (std::size_t j = i; j > 0 && iv[j][1] < iv[j - 1][1]; --j) std::swap(iv[j], iv[j - 1]);
-    int removed = 0;
-    int last_end = iv[0][1];
-    for (std::size_t i = 1; i < iv.size(); ++i) {
-        if (iv[i][0] < last_end) ++removed;
-        else last_end = iv[i][1];
+void compute_stirling_first_kind() {
+    const int n = 9;
+    long long c[n + 1][n + 1] = {};
+    c[0][0] = 1;
+    for (int i = 1; i <= n; ++i) {
+        for (int j = 1; j <= i; ++j) {
+            c[i][j] = c[i - 1][j - 1] + (i - 1) * c[i - 1][j];
+        }
     }
-    (void)removed;
-}
-
-void count_peaks_and_valleys() {
-    std::vector<int> signal = {1, 3, 2, 4, 4, 1, 5, 0, 2};
-    int peaks = 0, valleys = 0;
-    for (std::size_t i = 1; i + 1 < signal.size(); ++i) {
-        if (signal[i] > signal[i - 1] && signal[i] > signal[i + 1]) ++peaks;
-        if (signal[i] < signal[i - 1] && signal[i] < signal[i + 1]) ++valleys;
-    }
-    (void)peaks;
-    (void)valleys;
+    long long unsigned_total = 0;
+    for (int j = 0; j <= n; ++j) unsigned_total += c[n][j];
+    (void)unsigned_total;
 }

@@ -3,7 +3,6 @@
 
 void compute_polygon_edge_vectors();
 void detect_repeated_substring_pattern();
-void normalize_unix_path();
 void simulate_tcp_handshake_server();
 void hash_fnv1a_bytes();
 void collapse_consecutive_spaces();
@@ -18,4 +17,3 @@ void compute_bitwise_majority();
 void erase_overlap_intervals_greedy();
 void compute_stirling_first_kind();
 void count_peaks_and_valleys();
-void sum_squares();

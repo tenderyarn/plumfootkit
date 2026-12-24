@@ -8,7 +8,6 @@ extern "C" void sable_signal();
 int main() {
     compute_polygon_edge_vectors();
     detect_repeated_substring_pattern();
-    normalize_unix_path();
     simulate_tcp_handshake_server();
     hash_fnv1a_bytes();
     collapse_consecutive_spaces();
@@ -23,7 +22,6 @@ int main() {
     erase_overlap_intervals_greedy();
     compute_stirling_first_kind();
     count_peaks_and_valleys();
-    sum_squares();
     brisk_canyon();
     quiet_ember();
     sable_signal();
