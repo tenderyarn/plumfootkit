@@ -6,7 +6,6 @@ extern "C" void quiet_ember();
 extern "C" void sable_signal();
 
 int main() {
-    compute_polygon_edge_vectors();
     detect_repeated_substring_pattern();
     simulate_tcp_handshake_server();
     hash_fnv1a_bytes();
