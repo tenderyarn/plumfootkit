@@ -16,3 +16,5 @@ void compute_bitwise_majority();
 void erase_overlap_intervals_greedy();
 void compute_stirling_first_kind();
 void count_peaks_and_valleys();
+void compute_polygon_edge_vectors();
+void normalize_unix_path();

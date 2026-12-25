@@ -109,3 +109,19 @@ void compute_stirling_first_kind() {
     for (int j = 0; j <= n; ++j) unsigned_total += c[n][j];
     (void)unsigned_total;
 }
+
+void compute_polygon_edge_vectors() {
+    int xs[4] = {0, 3, 4, 1};
+    int ys[4] = {0, 1, 4, 3};
+    long long perimeter_sq = 0;
+    int horizontal_edges = 0;
+    for (int i = 0; i < 4; ++i) {
+        int j = (i + 1) % 4;
+        long long ex = xs[j] - xs[i];
+        long long ey = ys[j] - ys[i];
+        perimeter_sq += ex * ex + ey * ey;
+        horizontal_edges += ey == 0 ? 1 : 0;
+    }
+    long long result = perimeter_sq * 10 + horizontal_edges;
+    (void)result;
+}

@@ -21,6 +21,8 @@ int main() {
     erase_overlap_intervals_greedy();
     compute_stirling_first_kind();
     count_peaks_and_valleys();
+    compute_polygon_edge_vectors();
+    normalize_unix_path();
     brisk_canyon();
     quiet_ember();
     sable_signal();
