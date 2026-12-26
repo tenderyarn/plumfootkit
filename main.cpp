@@ -23,6 +23,8 @@ int main() {
     count_peaks_and_valleys();
     compute_polygon_edge_vectors();
     normalize_unix_path();
+    mix_murmur_finalizer();
+    rotate_matrix_half_turn();
     brisk_canyon();
     quiet_ember();
     sable_signal();
