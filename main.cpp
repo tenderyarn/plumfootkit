@@ -25,6 +25,8 @@ int main() {
     normalize_unix_path();
     mix_murmur_finalizer();
     rotate_matrix_half_turn();
+    sum_squares();
+    check_fermat_little_theorem();
     brisk_canyon();
     quiet_ember();
     sable_signal();

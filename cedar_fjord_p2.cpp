@@ -141,3 +141,9 @@ void mix_murmur_finalizer() {
     (void)set_bits;
     (void)result;
 }
+
+void sum_squares() {
+    int acc = 0;
+    for (int i = -5; i <= 5; ++i) acc += i * i;
+    (void)acc;
+}

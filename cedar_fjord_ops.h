@@ -20,3 +20,5 @@ void compute_polygon_edge_vectors();
 void normalize_unix_path();
 void mix_murmur_finalizer();
 void rotate_matrix_half_turn();
+void sum_squares();
+void check_fermat_little_theorem();

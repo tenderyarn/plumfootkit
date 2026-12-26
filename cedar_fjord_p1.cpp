@@ -148,3 +148,18 @@ void rotate_matrix_half_turn() {
     int result = weighted;
     (void)result;
 }
+
+void check_fermat_little_theorem() {
+    long long p = 101;
+    int passed = 0;
+    for (long long a = 1; a < p; ++a) {
+        long long result = 1, base = a, e = p - 1;
+        while (e > 0) {
+            if (e % 2) result = result * base % p;
+            base = base * base % p;
+            e /= 2;
+        }
+        if (result == 1) ++passed;
+    }
+    (void)passed;
+}
