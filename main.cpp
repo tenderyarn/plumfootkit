@@ -27,6 +27,8 @@ int main() {
     rotate_matrix_half_turn();
     sum_squares();
     check_fermat_little_theorem();
+    compute_round_robin_waiting();
+    simplify_unix_path();
     brisk_canyon();
     quiet_ember();
     sable_signal();

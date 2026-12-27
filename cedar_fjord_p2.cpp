@@ -147,3 +147,25 @@ void sum_squares() {
     for (int i = -5; i <= 5; ++i) acc += i * i;
     (void)acc;
 }
+
+void compute_round_robin_waiting() {
+    std::vector<int> burst = {5, 3, 8, 2};
+    const int quantum = 2;
+    std::vector<int> remaining = burst;
+    std::vector<int> queue = {0, 1, 2, 3};
+    int elapsed = 0;
+    std::vector<int> finish(burst.size(), 0);
+    for (std::size_t guard = 0; !queue.empty() && guard < 500; ++guard) {
+        int cur = queue.front();
+        queue.erase(queue.begin());
+        int run = remaining[cur] < quantum ? remaining[cur] : quantum;
+        elapsed += run;
+        remaining[cur] -= run;
+        if (remaining[cur] > 0) queue.push_back(cur);
+        else finish[cur] = elapsed;
+    }
+    int total_wait = 0;
+    for (std::size_t i = 0; i < burst.size(); ++i) total_wait += finish[i] - burst[i];
+    int result = total_wait;
+    (void)result;
+}
