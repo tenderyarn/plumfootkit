@@ -29,6 +29,8 @@ int main() {
     simplify_unix_path();
     mix_murmur_finalizer();
     rotate_matrix_half_turn();
+    simulate_parking_stack_lot();
+    count_happy_numbers_below();
     brisk_canyon();
     quiet_ember();
     sable_signal();

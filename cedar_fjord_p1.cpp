@@ -181,3 +181,17 @@ void rotate_matrix_half_turn() {
     int result = weighted;
     (void)result;
 }
+
+void count_happy_numbers_below() {
+    int happy_count = 0;
+    for (int start = 1; start <= 500; ++start) {
+        int value = start;
+        for (int guard = 0; guard < 50 && value != 1 && value != 4; ++guard) {
+            int s = 0;
+            while (value > 0) { s += (value % 10) * (value % 10); value /= 10; }
+            value = s;
+        }
+        if (value == 1) ++happy_count;
+    }
+    (void)happy_count;
+}
