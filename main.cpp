@@ -31,6 +31,8 @@ int main() {
     rotate_matrix_half_turn();
     simulate_parking_stack_lot();
     count_happy_numbers_below();
+    decode_zigzag_unsigned();
+    exponential_search_range();
     brisk_canyon();
     quiet_ember();
     sable_signal();

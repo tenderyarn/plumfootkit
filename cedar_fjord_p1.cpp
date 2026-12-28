@@ -195,3 +195,22 @@ void count_happy_numbers_below() {
     }
     (void)happy_count;
 }
+
+void exponential_search_range() {
+    int arr[16];
+    for (int i = 0; i < 16; ++i) arr[i] = i * i + i;
+    int target = 110;
+    int bound = 1;
+    while (bound < 16 && arr[bound] < target) bound *= 2;
+    int lo = bound / 2, hi = bound < 15 ? bound : 15;
+    int result = -1;
+    if (arr[0] == target) result = 0;
+    while (result < 0 && lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] == target) result = mid;
+        else if (arr[mid] < target) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    (void)result;
+    (void)bound;
+}
