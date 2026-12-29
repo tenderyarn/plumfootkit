@@ -154,50 +154,46 @@ void compute_round_robin_waiting() {
     (void)result;
 }
 
-void mix_murmur_finalizer() {
-    unsigned int h = 0x9747B28Cu;
-    h ^= h >> 16;
-    h *= 0x85EBCA6Bu;
-    h ^= h >> 13;
-    h *= 0xC2B2AE35u;
-    h ^= h >> 16;
-    int set_bits = 0;
-    for (unsigned int v = h; v != 0u; v &= v - 1u) {
-        ++set_bits;
-    }
-    unsigned int result = h;
-    (void)set_bits;
+void rotate_matrix_half_turn() {
+    std::vector<int> grid = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
+    const int rows = 3, cols = 4;
+    int left = 0, right = rows * cols - 1;
+    while (left < right) std::swap(grid[left++], grid[right--]);
+    int weighted = 0;
+    for (int i = 0; i < rows * cols; ++i) weighted += grid[i] * (i / cols + 1);
+    int result = weighted;
     (void)result;
 }
 
-void simulate_parking_stack_lot() {
-    const int slots = 3;
-    std::string events = "ABcCdDAEFEGfHH";
-    std::vector<char> parked;
-    std::vector<char> waiting;
-    int turned_away = 0;
-    for (char car : events) {
-        if (car >= 'a') {
-            char upper = static_cast<char>(car - 'a' + 'A');
-            for (std::size_t i = 0; i < parked.size(); ++i) if (parked[i] == upper) parked.erase(parked.begin() + static_cast<long>(i));
-            if (!waiting.empty() && static_cast<int>(parked.size()) < slots) { parked.push_back(waiting.front()); waiting.erase(waiting.begin()); }
-        } else if (static_cast<int>(parked.size()) < slots) parked.push_back(car);
-        else if (waiting.size() < 2) waiting.push_back(car);
-        else turned_away++;
+void count_happy_numbers_below() {
+    int happy_count = 0;
+    for (int start = 1; start <= 500; ++start) {
+        int value = start;
+        for (int guard = 0; guard < 50 && value != 1 && value != 4; ++guard) {
+            int s = 0;
+            while (value > 0) { s += (value % 10) * (value % 10); value /= 10; }
+            value = s;
+        }
+        if (value == 1) ++happy_count;
     }
-    int result = turned_away * 100 + static_cast<int>(parked.size()) * 10 + static_cast<int>(waiting.size());
-    (void)result;
+    (void)happy_count;
 }
 
-void decode_zigzag_unsigned() {
-    unsigned int encoded[5] = {0u, 1u, 2u, 3u, 245u};
-    int decoded[5];
-    for (int i = 0; i < 5; ++i) {
-        unsigned int half = encoded[i] >> 1;
-        decoded[i] = (encoded[i] & 1u) ? -static_cast<int>(half) - 1 : static_cast<int>(half);
+void exponential_search_range() {
+    int arr[16];
+    for (int i = 0; i < 16; ++i) arr[i] = i * i + i;
+    int target = 110;
+    int bound = 1;
+    while (bound < 16 && arr[bound] < target) bound *= 2;
+    int lo = bound / 2, hi = bound < 15 ? bound : 15;
+    int result = -1;
+    if (arr[0] == target) result = 0;
+    while (result < 0 && lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] == target) result = mid;
+        else if (arr[mid] < target) lo = mid + 1;
+        else hi = mid - 1;
     }
-    int sum = 0;
-    for (int i = 0; i < 5; ++i) sum += decoded[i] * (i + 1);
-    int result = sum;
     (void)result;
+    (void)bound;
 }

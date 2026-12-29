@@ -22,7 +22,6 @@ void sum_squares();
 void check_fermat_little_theorem();
 void compute_round_robin_waiting();
 void simplify_unix_path();
-void mix_murmur_finalizer();
 void rotate_matrix_half_turn();
 void simulate_parking_stack_lot();
 void count_happy_numbers_below();
