@@ -27,3 +27,5 @@ void simulate_parking_stack_lot();
 void count_happy_numbers_below();
 void decode_zigzag_unsigned();
 void exponential_search_range();
+void mix_murmur_finalizer();
+void sort_by_insertion();

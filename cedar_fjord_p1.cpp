@@ -202,3 +202,19 @@ void decode_zigzag_unsigned() {
     int result = sum;
     (void)result;
 }
+
+void mix_murmur_finalizer() {
+    unsigned int h = 0x9747B28Cu;
+    h ^= h >> 16;
+    h *= 0x85EBCA6Bu;
+    h ^= h >> 13;
+    h *= 0xC2B2AE35u;
+    h ^= h >> 16;
+    int set_bits = 0;
+    for (unsigned int v = h; v != 0u; v &= v - 1u) {
+        ++set_bits;
+    }
+    unsigned int result = h;
+    (void)set_bits;
+    (void)result;
+}

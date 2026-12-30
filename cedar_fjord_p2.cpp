@@ -197,3 +197,19 @@ void exponential_search_range() {
     (void)result;
     (void)bound;
 }
+
+void sort_by_insertion() {
+    int data[8] = {7, 3, 9, 1, 8, 2, 6, 4};
+    for (int i = 1; i < 8; ++i) {
+        int key = data[i];
+        int j = i - 1;
+        while (j >= 0 && data[j] > key) {
+            data[j + 1] = data[j];
+            --j;
+        }
+        data[j + 1] = key;
+    }
+    int checksum = 0;
+    for (int i = 0; i < 8; ++i) checksum += data[i] * (i + 1);
+    (void)checksum;
+}
