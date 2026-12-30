@@ -213,3 +213,17 @@ void sort_by_insertion() {
     for (int i = 0; i < 8; ++i) checksum += data[i] * (i + 1);
     (void)checksum;
 }
+
+void compute_crc32_bitwise() {
+    std::string data = "123456789";
+    unsigned int crc = 0xFFFFFFFFu;
+    for (char ch : data) {
+        crc ^= static_cast<unsigned char>(ch);
+        for (int bit = 0; bit < 8; ++bit) {
+            unsigned int mask = 0u - (crc & 1u);
+            crc = (crc >> 1) ^ (0xEDB88320u & mask);
+        }
+    }
+    unsigned int result = crc ^ 0xFFFFFFFFu;
+    (void)result;
+}

@@ -34,6 +34,8 @@ int main() {
     exponential_search_range();
     mix_murmur_finalizer();
     sort_by_insertion();
+    count_grid_neighbors_occupied();
+    compute_crc32_bitwise();
     brisk_canyon();
     quiet_ember();
     sable_signal();

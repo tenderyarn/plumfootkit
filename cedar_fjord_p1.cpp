@@ -218,3 +218,20 @@ void mix_murmur_finalizer() {
     (void)set_bits;
     (void)result;
 }
+
+void count_grid_neighbors_occupied() {
+    int grid[4][4] = {{0, 1, 0, 0}, {1, 1, 0, 1}, {0, 0, 1, 0}, {1, 0, 1, 1}};
+    int row = 1, col = 1;
+    int neighbors = 0;
+    for (int dr = -1; dr <= 1; ++dr) {
+        for (int dc = -1; dc <= 1; ++dc) {
+            if (dr == 0 && dc == 0) continue;
+            int r = row + dr, c = col + dc;
+            if (r >= 0 && r < 4 && c >= 0 && c < 4) {
+                neighbors += grid[r][c];
+            }
+        }
+    }
+    int result = neighbors;
+    (void)result;
+}
