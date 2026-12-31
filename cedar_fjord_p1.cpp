@@ -241,3 +241,18 @@ void mix_murmur_finalizer() {
     (void)set_bits;
     (void)result;
 }
+
+void solve_chinese_remainder_system() {
+    long long remainders[3] = {2, 3, 2};
+    long long moduli[3] = {3, 5, 7};
+    long long x = remainders[0], step = moduli[0];
+    for (int i = 1; i < 3; ++i) {
+        int guard = 0;
+        while (x % moduli[i] != remainders[i] && guard < 1000) {
+            x += step;
+            ++guard;
+        }
+        step *= moduli[i];
+    }
+    (void)x;
+}
