@@ -30,9 +30,7 @@ int main() {
     rotate_matrix_half_turn();
     simulate_parking_stack_lot();
     count_happy_numbers_below();
-    decode_zigzag_unsigned();
     exponential_search_range();
-    mix_murmur_finalizer();
     sort_by_insertion();
     count_grid_neighbors_occupied();
     compute_crc32_bitwise();

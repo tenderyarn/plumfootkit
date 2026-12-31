@@ -190,33 +190,23 @@ void simulate_parking_stack_lot() {
     (void)result;
 }
 
-void decode_zigzag_unsigned() {
-    unsigned int encoded[5] = {0u, 1u, 2u, 3u, 245u};
-    int decoded[5];
-    for (int i = 0; i < 5; ++i) {
-        unsigned int half = encoded[i] >> 1;
-        decoded[i] = (encoded[i] & 1u) ? -static_cast<int>(half) - 1 : static_cast<int>(half);
+void exponential_search_range() {
+    int arr[16];
+    for (int i = 0; i < 16; ++i) arr[i] = i * i + i;
+    int target = 110;
+    int bound = 1;
+    while (bound < 16 && arr[bound] < target) bound *= 2;
+    int lo = bound / 2, hi = bound < 15 ? bound : 15;
+    int result = -1;
+    if (arr[0] == target) result = 0;
+    while (result < 0 && lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (arr[mid] == target) result = mid;
+        else if (arr[mid] < target) lo = mid + 1;
+        else hi = mid - 1;
     }
-    int sum = 0;
-    for (int i = 0; i < 5; ++i) sum += decoded[i] * (i + 1);
-    int result = sum;
     (void)result;
-}
-
-void mix_murmur_finalizer() {
-    unsigned int h = 0x9747B28Cu;
-    h ^= h >> 16;
-    h *= 0x85EBCA6Bu;
-    h ^= h >> 13;
-    h *= 0xC2B2AE35u;
-    h ^= h >> 16;
-    int set_bits = 0;
-    for (unsigned int v = h; v != 0u; v &= v - 1u) {
-        ++set_bits;
-    }
-    unsigned int result = h;
-    (void)set_bits;
-    (void)result;
+    (void)bound;
 }
 
 void count_grid_neighbors_occupied() {
