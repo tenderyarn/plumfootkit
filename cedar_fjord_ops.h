@@ -29,7 +29,5 @@ void exponential_search_range();
 void sort_by_insertion();
 void count_grid_neighbors_occupied();
 void compute_crc32_bitwise();
-void mix_murmur_finalizer();
-void decode_zigzag_unsigned();
 void solve_chinese_remainder_system();
 void trap_rain_water_two_pointers();

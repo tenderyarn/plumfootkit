@@ -34,8 +34,6 @@ int main() {
     sort_by_insertion();
     count_grid_neighbors_occupied();
     compute_crc32_bitwise();
-    mix_murmur_finalizer();
-    decode_zigzag_unsigned();
     solve_chinese_remainder_system();
     trap_rain_water_two_pointers();
     brisk_canyon();
