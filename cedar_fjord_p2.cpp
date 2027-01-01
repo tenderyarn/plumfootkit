@@ -225,3 +225,16 @@ void trap_rain_water_two_pointers() {
     int result = water;
     (void)result;
 }
+
+void decode_zigzag_unsigned() {
+    unsigned int encoded[5] = {0u, 1u, 2u, 3u, 245u};
+    int decoded[5];
+    for (int i = 0; i < 5; ++i) {
+        unsigned int half = encoded[i] >> 1;
+        decoded[i] = (encoded[i] & 1u) ? -static_cast<int>(half) - 1 : static_cast<int>(half);
+    }
+    int sum = 0;
+    for (int i = 0; i < 5; ++i) sum += decoded[i] * (i + 1);
+    int result = sum;
+    (void)result;
+}

@@ -36,6 +36,8 @@ int main() {
     compute_crc32_bitwise();
     solve_chinese_remainder_system();
     trap_rain_water_two_pointers();
+    mix_murmur_finalizer();
+    decode_zigzag_unsigned();
     brisk_canyon();
     quiet_ember();
     sable_signal();
